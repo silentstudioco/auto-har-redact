@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; worker-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Zero-Upload Privacy Policy | Silent Software Local HAR Sanitizer</title>
+  <meta name="description" content="Zero data collection and strict local in-browser processing policy for Silent Software Local HAR, .env &amp; JSON Sanitizer (web workspace and browser extensions).">
+  <link rel="canonical" href="https://silentstudioco.github.io/auto-har-redact/privacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Silent Software">
+  <meta property="og:title" content="Zero-Upload Privacy Policy | Silent Software Local HAR Sanitizer">
+  <meta property="og:description" content="Zero data collection and strict local in-browser processing policy for Silent Software Local HAR, .env &amp; JSON Sanitizer (web workspace and browser extensions).">
+  <meta property="og:url" content="https://silentstudioco.github.io/auto-har-redact/privacy/">
+  <meta property="og:image" content="https://silentstudioco.github.io/auto-har-redact/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zero-Upload Privacy Policy | Silent Software Local HAR Sanitizer">
+  <meta name="twitter:description" content="Zero data collection and strict local in-browser processing policy for Silent Software Local HAR, .env &amp; JSON Sanitizer (web workspace and browser extensions).">
+  <meta name="twitter:image" content="https://silentstudioco.github.io/auto-har-redact/og-card.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../web/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Local HAR, .env & JSON Sanitizer","applicationCategory":"DeveloperApplication","operatingSystem":"Any (In-Browser Web Worker, Firefox, Microsoft Edge)","url":"https://silentstudioco.github.io/auto-har-redact/privacy/","description":"Zero data collection and strict local in-browser processing policy for Silent Software Local HAR, .env & JSON Sanitizer (web workspace and browser extensions).","softwareVersion":"1.0.0","author":{"@type":"Organization","name":"Silent Software","url":"https://github.com/silentstudioco/auto-har-redact","email":"silentstudiopress@gmail.com"},"offers":[{"@type":"Offer","name":"Free Single-File Sanitizer","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"PRO v1.x Offline License (Batch 100 + ZIP Bundles + XLSX Audit)","price":"29","priceCurrency":"EUR"}]}</script>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="../">Silent Software // Local HAR &amp; Config Sanitizer</a>
+      <div class="badge-row">
+        <span class="badge badge-secure">CSP connect-src 'none'</span>
+        <span class="badge">100% In-Browser Web Worker</span>
+        <span class="badge">Fail-Closed 2-Pass Check</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Zero-Upload Privacy Policy (Web &amp; Browser Extensions)</h1>
+        <p>Diagnostic files processed in Silent Software Local HAR, .env &amp; JSON Sanitizer never leave your device. There are no upload servers, no analytics scripts, and no host permissions.</p>
+      </section>
+
+      
+    <section class="card">
+      <h2>1. Strict Zero-Upload Technical Architecture</h2>
+      <p>Silent Software builds local-first diagnostic security utilities. Both the hosted web workspace (<code>https://silentstudioco.github.io/auto-har-redact/</code>) and the Firefox and Microsoft Edge Manifest V3 browser extensions process every selected <code>.har</code>, <code>.env</code>, <code>.json</code>, <code>.ndjson</code>, and <code>.zip</code> file strictly inside your local browser memory.</p>
+      <ul>
+        <li><strong>Content-Security-Policy Enforcement:</strong> Every workspace page enforces <code>Content-Security-Policy: connect-src 'none'</code>, blocking outbound <code>fetch()</code>, <code>XMLHttpRequest</code>, <code>WebSocket</code>, and beacon transmissions while you work with sensitive files.</li>
+        <li><strong>Zero Browser Extension Host Permissions:</strong> Our Firefox and Microsoft Edge extensions declare <code>"permissions": []</code> with zero content scripts and zero access to browsing history or active tabs.</li>
+        <li><strong>No Analytics, Telemetry, or Tracking Cookies:</strong> Neither the web workspace nor the browser extensions embed third-party scripts, fonts, pixels, crash reporters, or analytics SDKs.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>2. Local Browser Storage &amp; Offline License Keys</h2>
+      <p>If you choose to enter a <code>SILENTP1...</code> PRO v1.x license key or save a custom redaction preset, that string is stored exclusively in your own browser's local storage (<code>localStorage</code>) on your device and verified offline via the browser's built-in <code>WebCrypto ECDSA P-256</code> API. No license validation server is contacted.</p>
+    </section>
+    <section class="card">
+      <h2>3. Static Hosting &amp; Optional Purchases</h2>
+      <p>The public web workspace is served as static files via GitHub Pages (which processes standard HTTP asset delivery logs under GitHub's platform privacy notice; once cached by the offline Service Worker, the workspace also runs offline). Optional PRO v1.x purchases are processed externally by Payhip and Stripe; Silent Software never receives raw payment card numbers. For privacy or security inquiries, contact <a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a>.</p>
+    </section>
+      
+      
+
+      <section class="card">
+        <h3>Specialized Sanitization Workflows</h3>
+        <div class="nav-pills"><a href="../sanitize-har-file/">sanitize-har-file</a><a href="../strip-har-cookies/">strip-har-cookies</a><a href="../redact-env-file/">redact-env-file</a><a href="../remove-bearer-tokens-har/">remove-bearer-tokens-har</a><a href="../sanitize-json-logs/">sanitize-json-logs</a><a href="../har-redactor-for-support/">har-redactor-for-support</a><a href="../sanitize-har-for-ai/">sanitize-har-for-ai</a><a href="../redact-kubernetes-docker-env/">redact-kubernetes-docker-env</a></div>
+      </section>
+    </main>
+
+    <footer>
+      <div>Silent Software - 100% Local Diagnostic Sanitization (v1.0.0)</div>
+      <div>
+        <a href="../privacy/">Privacy Policy</a> |
+        <a href="https://github.com/silentstudioco/auto-har-redact/releases/latest">Offline ZIP &amp; Extensions</a> |
+        <a href="https://github.com/silentstudioco/auto-har-redact">GitHub</a> |
+        <a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+  
+</body>
+</html>
