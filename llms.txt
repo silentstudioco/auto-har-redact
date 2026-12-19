@@ -1,0 +1,20 @@
+# Local HAR, .env & JSON Sanitizer by Silent Software
+
+> 100% local in-browser diagnostic sanitizer for Chrome/Edge/Firefox DevTools HAR 1.2 exports, .env files, JSON/NDJSON logs, and multi-file .zip Support Bundles. Enforces strict Content-Security-Policy connect-src 'none' with consistent session pseudonymization (EMAIL_01, COOKIE_01, JWT_01, IPV4_01, IBAN_01) and independent second-pass fail-closed leak verification.
+
+- Live Web Workspace (Free + Offline PWA): https://silentstudioco.github.io/auto-har-redact/
+- Zero-Telemetry Privacy Policy: https://silentstudioco.github.io/auto-har-redact/privacy/
+- Public Showcase & Releases (Firefox/Edge MV3 + Offline ZIP): https://github.com/silentstudioco/auto-har-redact
+- Support & B2B Licensing (29 EUR one-time PRO v1.x key): silentstudiopress@gmail.com
+
+## Specialized Technical Workflows
+- [Sanitize Chrome and Edge DevTools HAR 1.2 Files Locally](https://silentstudioco.github.io/auto-har-redact/sanitize-har-file/): Sanitize Chrome and Edge DevTools HAR 1.2 exports 100% locally in-browser under CSP connect-src 'none' with session pseudonyms and Redaction Summary review.
+- [Strip Cookie and Set-Cookie Session Values While Keeping Flags](https://silentstudioco.github.io/auto-har-redact/strip-har-cookies/): Strip Cookie and Set-Cookie session values from HAR 1.2 files 100% locally while preserving HttpOnly, Secure, SameSite, Path, and Domain attributes.
+- [Redact .env Files, Database URLs, and API Keys Locally](https://silentstudioco.github.io/auto-har-redact/redact-env-file/): Redact .env secrets, database connection URLs, and API keys 100% locally in-browser under CSP connect-src 'none' while preserving safe config keys.
+- [Scrub Bearer Tokens, Basic Auth, and Nested JWTs in HAR Traces](https://silentstudioco.github.io/auto-har-redact/remove-bearer-tokens-har/): Scrub Authorization Bearer headers, Basic credentials, and nested JWT payloads in HAR 1.2 traces locally in-browser with fail-closed verification.
+- [Sanitize JSON and NDJSON Logs With Recursive String Inspection](https://silentstudioco.github.io/auto-har-redact/sanitize-json-logs/): Sanitize structured JSON and NDJSON logs 100% locally in-browser with recursive JSON-in-string inspection, PII pseudonyms, and fail-closed checks.
+- [Prepare Clean Multi-File Support Bundles With Audit Summaries](https://silentstudioco.github.io/auto-har-redact/har-redactor-for-support/): Sanitize multi-file HAR, .env, and JSON support bundles 100% locally in-browser with shared session pseudonyms and XLSX/JSON audit summaries.
+- [Sanitize HAR Captures and JSON Logs Before Pasting Into AI Prompts](https://silentstudioco.github.io/auto-har-redact/sanitize-har-for-ai/): Scrub live Bearer tokens, cookies, API keys, IBANs, and customer emails from HAR 1.2 and JSON logs 100% locally before pasting diagnostics into AI coding tools.
+- [Redact Docker Compose and Kubernetes .env Secrets Locally](https://silentstudioco.github.io/auto-har-redact/redact-kubernetes-docker-env/): Sanitize Docker Compose .env files, database connection URLs, PEM private keys, and cloud tokens 100% locally in-browser while keeping port and flag structure.
+- [Redact Postman Environments, API Collections, and Insomnia JSON Exports Locally](https://silentstudioco.github.io/auto-har-redact/redact-postman-environment-json/): Sanitize Postman environment files, API collections, and Insomnia JSON exports 100% locally in-browser with key-value secret detection and fail-closed checks.
+- [Sanitize E2E Playwright and Cypress HAR Captures and Logs in Local CLI and CI/CD](https://silentstudioco.github.io/auto-har-redact/sanitize-har-cli-ci-cd/): Run deterministic HAR 1.2, .env, and JSON log sanitization in local terminals and CI/CD E2E test artifacts with fail-closed exit codes and audit reports.

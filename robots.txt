@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://silentstudioco.github.io/auto-har-redact/sitemap.xml

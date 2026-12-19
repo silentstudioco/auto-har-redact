@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://silentstudioco.github.io/auto-har-redact/</loc></url>
+  <url><loc>https://silentstudioco.github.io/auto-har-redact/sanitize-har-file/</loc></url>
+  <url><loc>https://silentstudioco.github.io/auto-har-redact/strip-har-cookies/</loc></url>
+  <url><loc>https://silentstudioco.github.io/auto-har-redact/redact-env-file/</loc></url>
+  <url><loc>https://silentstudioco.github.io/auto-har-redact/remove-bearer-tokens-har/</loc></url>
+  <url><loc>https://silentstudioco.github.io/auto-har-redact/sanitize-json-logs/</loc></url>
+  <url><loc>https://silentstudioco.github.io/auto-har-redact/har-redactor-for-support/</loc></url>
+  <url><loc>https://silentstudioco.github.io/auto-har-redact/sanitize-har-for-ai/</loc></url>
+  <url><loc>https://silentstudioco.github.io/auto-har-redact/redact-kubernetes-docker-env/</loc></url>
+  <url><loc>https://silentstudioco.github.io/auto-har-redact/redact-postman-environment-json/</loc></url>
+  <url><loc>https://silentstudioco.github.io/auto-har-redact/sanitize-har-cli-ci-cd/</loc></url>
+  <url><loc>https://silentstudioco.github.io/auto-har-redact/privacy/</loc></url>
+</urlset>

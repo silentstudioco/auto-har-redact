@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; worker-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Sanitize HAR &amp; JSON Logs Before AI Debugging | Silent Software</title>
+  <meta name="description" content="Scrub live Bearer tokens, cookies, API keys, IBANs, and customer emails from HAR 1.2 and JSON logs 100% locally before pasting diagnostics into AI coding tools.">
+  <link rel="canonical" href="https://silentstudioco.github.io/auto-har-redact/sanitize-har-for-ai/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Silent Software">
+  <meta property="og:title" content="Sanitize HAR &amp; JSON Logs Before AI Debugging | Silent Software">
+  <meta property="og:description" content="Scrub live Bearer tokens, cookies, API keys, IBANs, and customer emails from HAR 1.2 and JSON logs 100% locally before pasting diagnostics into AI coding tools.">
+  <meta property="og:url" content="https://silentstudioco.github.io/auto-har-redact/sanitize-har-for-ai/">
+  <meta property="og:image" content="https://silentstudioco.github.io/auto-har-redact/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sanitize HAR &amp; JSON Logs Before AI Debugging | Silent Software">
+  <meta name="twitter:description" content="Scrub live Bearer tokens, cookies, API keys, IBANs, and customer emails from HAR 1.2 and JSON logs 100% locally before pasting diagnostics into AI coding tools.">
+  <meta name="twitter:image" content="https://silentstudioco.github.io/auto-har-redact/og-card.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../web/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Local HAR, .env & JSON Sanitizer","applicationCategory":"DeveloperApplication","operatingSystem":"Any (In-Browser Web Worker, Firefox, Microsoft Edge)","url":"https://silentstudioco.github.io/auto-har-redact/sanitize-har-for-ai/","description":"Scrub live Bearer tokens, cookies, API keys, IBANs, and customer emails from HAR 1.2 and JSON logs 100% locally before pasting diagnostics into AI coding tools.","softwareVersion":"1.0.0","author":{"@type":"Organization","name":"Silent Software","url":"https://github.com/silentstudioco/auto-har-redact","email":"silentstudiopress@gmail.com"},"offers":[{"@type":"Offer","name":"Free Single-File Sanitizer","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"PRO v1.x Offline License (Batch 100 + ZIP Bundles + XLSX Audit)","price":"29","priceCurrency":"EUR"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why keep pseudonyms like JWT_01 and EMAIL_01 when debugging with AI assistants?","acceptedAnswer":{"@type":"Answer","text":"Consistent placeholders let an engineer or AI model see whether two failing requests used the same token or user identity without exposing real production credentials."}},{"@type":"Question","name":"Does this sanitizer call any external AI API or cloud backend?","acceptedAnswer":{"@type":"Answer","text":"Never. Every parser and detector runs 100% locally inside your browser Web Worker under Content-Security-Policy connect-src 'none'."}},{"@type":"Question","name":"Can security teams enforce custom internal header or token patterns?","acceptedAnswer":{"@type":"Answer","text":"Yes. Teams can define custom field-deny names and PRO v1.x regex presets, then export a shared JSON preset file for every developer."}}]}</script>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="../">Silent Software // Local HAR &amp; Config Sanitizer</a>
+      <div class="badge-row">
+        <span class="badge badge-secure">CSP connect-src 'none'</span>
+        <span class="badge">100% In-Browser Web Worker</span>
+        <span class="badge">Fail-Closed 2-Pass Check</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Sanitize HAR Captures and JSON Logs Before Pasting Into AI Prompts</h1>
+        <p>Pasting raw DevTools HAR captures or production JSON stack traces into cloud AI prompts risks leaking active session cookies, internal API keys, and regulated customer PII. Silent Software scrubs credentials 100% locally in your browser under CSP connect-src 'none' while preserving request structure and EMAIL_01 or JWT_01 correlation for accurate root-cause analysis.</p>
+      </section>
+
+      
+  <section id="sanitizer-app" data-default-format="har" aria-label="Local Sanitizer Workspace">
+    <div class="grid-two">
+      <div class="card">
+        <h2>1. Local Input Artifact (.har, .env, .json, .ndjson, or PRO .zip)</h2>
+        <div id="dropzone" class="dropzone" role="button" tabindex="0">
+          <strong>Drop diagnostic file(s) here or click to browse</strong><br>
+          <span>100% in-browser processing. Zero network uploads (CSP connect-src 'none').</span>
+          <input id="file-input" type="file" multiple accept=".har,.env,.json,.jsonl,.ndjson,.txt,.zip" hidden>
+        </div>
+        <div class="controls-row">
+          <label for="format-select" class="inline-label">Format:</label>
+          <select id="format-select" class="select-auto">
+            <option value="har">HAR 1.2 (.har)</option>
+            <option value="env">Environment (.env)</option>
+            <option value="json">JSON / NDJSON (.json, .jsonl)</option>
+          </select>
+          <button id="btn-load-sample" type="button" class="secondary">Load Sample</button>
+          <button id="btn-load-sample-zip" type="button" class="secondary">Try .zip Bundle Preview</button>
+          <button id="btn-clear" type="button" class="secondary">Clear</button>
+        </div>
+        <div class="field-block">
+          <label for="raw-input">Raw Diagnostic Text (never leaves your browser):</label>
+          <textarea id="raw-input" spellcheck="false" placeholder="Paste .har JSON, .env lines, or structured JSON logs here..."></textarea>
+        </div>
+        <div class="checkbox-row">
+          <label><input id="opt-emails" type="checkbox" checked> Pseudonymize Emails (EMAIL_01)</label>
+          <label><input id="opt-ips" type="checkbox" checked> Pseudonymize IPs (IPV4_01)</label>
+          <label><input id="opt-ibans" type="checkbox" checked> Pseudonymize IBANs (IBAN_01)</label>
+        </div>
+        <div class="controls-row">
+          <button id="btn-sanitize" type="button">Sanitize &amp; Verify Locally</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Fail-Closed Verification &amp; Sanitized Output</h2>
+        <div id="status-banner" class="status-banner">Ready. Select or paste an artifact to run two-stage local sanitization.</div>
+        <label for="sanitized-output">Verified Output Preview:</label>
+        <textarea id="sanitized-output" readonly spellcheck="false" placeholder="Sanitized output appears here after second-pass leak verification..."></textarea>
+        <div class="checkbox-row">
+          <label>
+            <input id="review-confirm" type="checkbox">
+            I reviewed the Redaction Summary and confirm this diagnostic artifact is ready to export.
+          </label>
+        </div>
+        <div class="controls-row">
+          <button id="btn-download-clean" type="button" disabled>Download Sanitized File</button>
+          <button id="btn-copy-clean" type="button" class="secondary" disabled>Copy Sanitized Output</button>
+        </div>
+        <div class="controls-row">
+          <button id="btn-audit-json" type="button" class="secondary" disabled>Audit Summary (.json)</button>
+          <button id="btn-audit-csv" type="button" class="secondary" disabled>Audit Summary (.csv)</button>
+          <button id="btn-audit-xlsx" type="button" class="secondary" disabled title="Requires PRO v1.x key">Audit Summary (.xlsx PRO)</button>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering Notice:</strong> Structural sanitization replaces tokens, cookies, and PII with session-consistent pseudonyms (such as EMAIL_01 and COOKIE_01) to preserve request correlation. Pseudonymization is not statistical anonymization; always perform a final human review before external sharing.
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-two">
+      <div class="card">
+        <h3>Redaction Summary (Locations &amp; Categories)</h3>
+        <div class="table-scroll">
+          <table class="summary-table">
+            <thead>
+              <tr><th>Category</th><th>Placeholder</th><th>Location</th><th>Length</th></tr>
+            </thead>
+            <tbody id="summary-tbody">
+              <tr><td colspan="4">Run sanitization to inspect redacted locations.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card pro-card" id="pro-upgrade-card">
+        <h3>PRO v1.x Offline Unlock &amp; Team Rule Presets (29 EUR One-Time)</h3>
+        <p class="muted-copy">
+          Free mode cleans 1 file at a time with full Redaction Summary. Unlock batch processing (up to 100 files), <code>.zip</code> Support Bundles, unlimited regex presets, and formula-safe <code>.xlsx</code> audit workbooks with a one-time offline <code>SILENTP1...</code> key (zero subscriptions, zero server calls).
+        </p>
+        <div class="controls-row pro-cta-row">
+          <a id="btn-buy-pro" class="btn-link" href="mailto:silentstudiopress@gmail.com?subject=Local%20HAR%20%26%20Config%20Sanitizer%20PRO%20v1.x%20License%20(29%20EUR)&amp;body=Hello%20Silent%20Software%20team%2C%0A%0APlease%20send%20a%2029%20EUR%20Stripe%2FPayhip%20checkout%20link%20(or%20company%20invoice)%20for%20a%20PRO%20v1.x%20offline%20SILENTP1%20license%20key.%0A%0AThank%20you!" target="_blank" rel="noopener noreferrer">Order PRO v1.x Key (29 EUR One-Time)</a>
+          <a class="btn-link secondary-link" href="https://github.com/silentstudioco/auto-har-redact/releases/latest" target="_blank" rel="noopener noreferrer">Offline ZIP &amp; Extensions</a>
+        </div>
+        <div class="fine-print">
+          Need a B2B company invoice or multi-seat team pack? <a href="mailto:silentstudiopress@gmail.com?subject=Local%20HAR%20%26%20Config%20Sanitizer%20PRO%20v1.x%20License%20(29%20EUR)&amp;body=Hello%20Silent%20Software%20team%2C%0A%0APlease%20send%20a%2029%20EUR%20Stripe%2FPayhip%20checkout%20link%20(or%20company%20invoice)%20for%20a%20PRO%20v1.x%20offline%20SILENTP1%20license%20key.%0A%0AThank%20you!">Request invoice via silentstudiopress@gmail.com</a>.
+        </div>
+        <div class="field-block">
+          <label for="license-key-input">Already have a key? Activate Offline PRO License (SILENTP1...):</label>
+          <div class="controls-row tight-top">
+            <input id="license-key-input" type="text" placeholder="SILENTP1.eyJ..." class="flex-input">
+            <button id="btn-verify-license" type="button" class="secondary">Activate Offline</button>
+            <span id="license-status" class="badge">Free Tier</span>
+          </div>
+        </div>
+        <div class="field-block">
+          <label for="custom-deny-fields">Custom Field-Deny Names (comma-separated, up to 3 free / unlimited PRO):</label>
+          <input id="custom-deny-fields" type="text" placeholder="x-internal-token, tenant_secret, customer_ssn">
+        </div>
+        <div class="field-block">
+          <label for="custom-regex-rules">Custom PRO Regex Patterns (one per line):</label>
+          <textarea id="custom-regex-rules" class="compact-textarea" placeholder="ACME_LIVE_[A-Z0-9]{16}"></textarea>
+        </div>
+        <div class="controls-row">
+          <button id="btn-load-demo-preset" type="button" class="secondary">Load Demo Preset</button>
+          <button id="btn-export-preset" type="button" class="secondary">Export Preset (.json)</button>
+          <label class="btn-link secondary-link file-label">
+            Import Preset (.json)
+            <input id="import-preset-input" type="file" accept=".json" hidden>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+      
+    <section class="card">
+      <h2>How Local Structural Sanitization Works</h2>
+      <ul>
+        <li>Removes live Authorization Bearer JWTs, session cookies, query keys, and Base64 credentials before AI prompt sharing.</li><li>Keeps HTTP status codes, timings, headers layout, and deterministic pseudonyms intact so AI models can still diagnose bugs.</li><li>Second-pass fail-closed leak scanner verifies serialized output before enabling clipboard copy or file download.</li><li>PRO v1.x cleans multi-file incident folders and .zip bundles in one shared pseudonym session.</li>
+      </ul>
+      <div class="code-compare">
+        <div>
+          <strong>Before (Raw Diagnostic Input)</strong>
+          <pre><code>{
+  &quot;endpoint&quot;: &quot;https://api.example.test/v2/checkout&quot;,
+  &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzk5In0.sig_demo&quot; },
+  &quot;errorContext&quot;: &quot;Payment failed for qa.demo@example.test on IBAN DE89370400440532013000&quot;
+}</code></pre>
+        </div>
+        <div>
+          <strong>After (Verified Session-Pseudonymized Output)</strong>
+          <pre><code>{
+  &quot;endpoint&quot;: &quot;https://api.example.test/v2/checkout&quot;,
+  &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer JWT_01&quot; },
+  &quot;errorContext&quot;: &quot;Payment failed for EMAIL_01 on IBAN IBAN_01&quot;
+}</code></pre>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Frequently Asked Technical Questions</h2>
+      <h3>Why keep pseudonyms like JWT_01 and EMAIL_01 when debugging with AI assistants?</h3><p class="muted-copy">Consistent placeholders let an engineer or AI model see whether two failing requests used the same token or user identity without exposing real production credentials.</p><h3>Does this sanitizer call any external AI API or cloud backend?</h3><p class="muted-copy">Never. Every parser and detector runs 100% locally inside your browser Web Worker under Content-Security-Policy connect-src 'none'.</p><h3>Can security teams enforce custom internal header or token patterns?</h3><p class="muted-copy">Yes. Teams can define custom field-deny names and PRO v1.x regex presets, then export a shared JSON preset file for every developer.</p>
+    </section>
+  
+      
+    <section class="card">
+      <h2>Free vs PRO v1.x Edition (Zero Cloud Uploads in Both Tiers)</h2>
+      <div class="table-scroll">
+        <table class="summary-table">
+          <thead>
+            <tr><th>Capability</th><th>Free Workspace (0 EUR)</th><th>PRO v1.x Offline Key (29 EUR One-Time)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Execution &amp; Network Policy</td><td>100% Local Browser Worker (CSP connect-src 'none')</td><td>100% Local Browser Worker + Air-Gapped Offline Bundle</td></tr>
+            <tr><td>HAR 1.2, .env &amp; JSON/NDJSON Sanitization</td><td>Single file per run</td><td>Up to 100 files in one shared pseudonym session</td></tr>
+            <tr><td>Multi-File .zip Support Bundles</td><td>Preview single extracted files</td><td>Direct .zip Support Bundle in -&gt; sanitized .zip out</td></tr>
+            <tr><td>Custom Field-Deny &amp; Regex Presets</td><td>Up to 3 custom field names</td><td>Unlimited field-deny names + custom regex rules + team presets</td></tr>
+            <tr><td>Redaction Audit Reports</td><td>.json and .csv</td><td>.xlsx workbook + .json + .csv (formula-safe)</td></tr>
+            <tr><td>Licensing Model</td><td>No signup required</td><td>Serverless WebCrypto ECDSA P-256 key (all v1.x updates included)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+      <section class="card">
+        <h3>Specialized Sanitization Workflows</h3>
+        <div class="nav-pills"><a href="../sanitize-har-file/">sanitize-har-file</a><a href="../strip-har-cookies/">strip-har-cookies</a><a href="../redact-env-file/">redact-env-file</a><a href="../remove-bearer-tokens-har/">remove-bearer-tokens-har</a><a href="../sanitize-json-logs/">sanitize-json-logs</a><a href="../har-redactor-for-support/">har-redactor-for-support</a><a href="../sanitize-har-for-ai/">sanitize-har-for-ai</a><a href="../redact-kubernetes-docker-env/">redact-kubernetes-docker-env</a><a href="../redact-postman-environment-json/">redact-postman-environment-json</a><a href="../sanitize-har-cli-ci-cd/">sanitize-har-cli-ci-cd</a></div>
+      </section>
+    </main>
+
+    <footer>
+      <div>Silent Software - 100% Local Diagnostic Sanitization (v1.0.0)</div>
+      <div>
+        <a href="../privacy/">Privacy Policy</a> |
+        <a href="https://github.com/silentstudioco/auto-har-redact/releases/latest">Offline ZIP &amp; Extensions</a> |
+        <a href="https://github.com/silentstudioco/auto-har-redact">GitHub</a> |
+        <a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="../web/app.mjs"></script>
+</body>
+</html>
